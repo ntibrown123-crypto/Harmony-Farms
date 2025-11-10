@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harmony Farms GH – Fresh Poultry Nationwide</title>
+  <meta name="description" content="Fresh broilers, eggs, day-old chicks delivered nationwide from Dormaa. Order via WhatsApp!"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --gh-red: #ce1126;
+      --gh-gold: #fcd116;
+      --gh-green: #006b3f;
+      --sunset: linear-gradient(135deg, #ff6b35, #f7931e);
+      --dark: #1a1a1a;
+      --light: #fffdf0;
+      --accent: #ff9800;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Poppins',sans-serif;
+      background:var(--light);
+      color:var(--dark);
+      line-height:1.7;
+      overflow-x:hidden;
+    }
+
+    /* Header */
+    header {
+      background: var(--sunset);
+      color: white;
+      text-align: center;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+    }
+    header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.6rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    header p {
+      font-weight: 600;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* Nav */
+    nav {
+      background: var(--gh-green);
+      padding: 0.9rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+    nav a:hover {
+      background: var(--gh-gold);
+      color: var(--dark);
+      transform: scale(1.1);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 7rem 1rem;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.2rem;
+      margin-bottom: 0.8rem;
+      animation: fadeIn 1.5s ease-out;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      animation: fadeIn 2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--gh-gold);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(252,209,22,0.4);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(252,209,22,0.6);
+      background: #ffb300;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(252,209,22,0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(252,209,22,0); }
+      100% { box-shadow: 0 0 0 0 rgba(252,209,22,0); }
+    }
+
+    /* Sections */
+    section { padding: 4rem 1rem; max-width: 1300px; margin: auto; }
+    h2 {
+      text-align: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.4rem;
+      color: var(--gh-red);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      width: 80px;
+      height: 5px;
+      background: var(--gh-gold);
+      display: block;
+      margin: 0.8rem auto;
+      border-radius: 3px;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      border: 3px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      border-color: var(--gh-gold);
+      box-shadow: 0 15px 30px rgba(252,209,22,0.25);
+    }
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover img {
+      transform: scale(1.08);
+    }
+    .card h3 {
+      font-family: 'Fredoka One', cursive;
+      color: var(--gh-red);
+      margin: 1rem 0 0.5rem;
+      font-size: 1.5rem;
+    }
+    .card p {
+      color: #555;
+      font-weight: 600;
+    }
+
+    /* About */
+    #about {
+      background: linear-gradient(135deg, #fff8e1, #fff3e0);
+    }
+    #about ul {
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+    #about li {
+      margin: 1rem 0;
+      padding-left: 0.5rem;
+      position: relative;
+    }
+    #about li::before {
+      content: '✅';
+      margin-right: 0.8rem;
+      font-size: 1.3rem;
+    }
+
+    /* Contact */
+    #contact {
+      background: var(--gh-green);
+      color: white;
+      border-radius: 20px;
+      margin: 2rem auto;
+      max-width: 1000px;
+    }
+    #contact a {
+      color: var(--gh-gold);
+      font-weight: 700;
+    }
+    #contact .btn {
+      background: var(--gh-red);
+      color: white;
+    }
+    #contact .btn:hover {
+      background: #b71c1c;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #ccc;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: white;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+      z-index: 1000;
+      animation: float 3s ease-in-out infinite;
+      transition: all 0.3s ease;
+    }
+    .whatsapp:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 25px rgba(37,211,102,0.6);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1.2rem; }
+      nav ul { gap: 1rem; }
+      nav a { font-size: 0.95rem; padding: 0.3rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Harmony Farms</h1>
+    <p>Fresh Poultry & Eggs – Dormaa & Nationwide Delivery</p>
+  </header>
+
+  <!-- Nav -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <h1>Fresh From Dormaa to Your Doorstep!</h1>
+    <p>Broilers • Eggs • Chicks – Delivered Nationwide</p>
+    <a href="https://wa.me/233XXXXXXXXX?text=Hi%20Harmony%20Farms%21%20I%20want%20to%20order" class="btn" target="_blank">
+      Order Now on WhatsApp
+    </a>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <h2>Our Fresh Products</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1606890737304-1a8a8d8c4d2e?auto=format&fit=crop&w=600&q=80" alt="Broiler Chicken">
+        <h3>Broiler Chicken</h3>
+        <p>GHS 75 – 95 per bird (1.8–2.5 kg)</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1588166524941-3b6a0c7e8d9e?auto=format&fit=crop&w=600&q=80" alt="Fresh Eggs">
+        <h3>Fresh Eggs (Crate)</h3>
+        <p>GHS 55 per crate of 30</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1591199677890-7a85b6c8d19f?auto=format&fit=crop&w=600&q=80" alt="Day-old Chicks">
+        <h3>Day-old Chicks</h3>
+        <p>GHS 9 each (min. 100)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>Why Choose Harmony Farms?</h2>
+    <ul>
+      <li>100% locally reared, antibiotic-free poultry</li>
+      <li>Freshest eggs collected daily at dawn</li>
+      <li>Nationwide delivery via trusted logistics partners</li>
+      <li>Pay with MTN MoMo, Vodafone Cash, AirtelTigo Money</li>
+      <li>Family-run with 10+ years in poultry farming</li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Get in Touch</h2>
+    <p style="text-align:center; font-size:1.1rem;">
+      <strong>Phone:</strong> <a href="tel:+233XXXXXXXXX">+233 XX XXX XXXX</a><br>
+      <strong>Email:</strong> <a href="mailto:info@harmonyfarmsgh.com">info@harmonyfarmsgh.com</a><br>
+      <strong>Location:</strong> Dormaa Ahenkro, Bono Region
+    </p>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="https://wa.me/233XXXXXXXXX?text=Hi%20Harmony%20Farms%21%20I%20want%20to%20order" class="btn" target="_blank">
+        Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Harmony Farms GH. Proudly serving Ghana </p>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/233XXXXXXXXX?text=Hi%20Harmony%20Farms%21%20I%20want%20to%20order" class="whatsapp" target="_blank" title="Order Now">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
